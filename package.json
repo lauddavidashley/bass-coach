@@ -1,0 +1,14 @@
+{
+  "name": "bass-coach",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A bass guitar training app. No dependencies to run.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 8000",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Bass Coach",
+  "short_name": "Bass Coach",
+  "description": "Daily bass workouts, tempo tracking, licks, passing notes and songs.",
+  "id": "./",
+  "start_url": "./index.html#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1512",
+  "theme_color": "#c8321f",
+  "categories": ["music", "education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's workout", "url": "./index.html#today" },
+    { "name": "Numbers to tab", "url": "./index.html#translate" },
+    { "name": "Licks lab", "url": "./index.html#licks" }
+  ]
+}

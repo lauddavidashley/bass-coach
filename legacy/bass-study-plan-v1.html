@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bass Study Plan</title>
+<meta name="claude:search" content="A personal bass guitar study plan. It is organised in weekly themes (worship licks and fills, Ghanaian praise, reggae, pop, funk). Each week lists lessons with a YouTube link, a notes box and a Done button that moves to the next lesson. Progress and notes are saved between visits.">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d1b18;--mute:#6b665e;--line:#e4dfd6;--acc:#c2410c;--accbg:#fff1e8;--ok:#15803d;--okbg:#e8f6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#161512;--card:#201e1a;--ink:#f3efe8;--mute:#a39d92;--line:#35312b;--acc:#fb923c;--accbg:#2c2016;--ok:#4ade80;--okbg:#16261b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:720px;margin:0 auto;padding:28px 18px 8px}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:4px 0 14px}
+.routine{background:var(--accbg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.routine b{color:var(--acc)}
+</style>
+<header>
+  <h1>Bass Study Plan</h1>
+  <p class="sub" id="sub">Loading your week...</p>
+  <div class="routine"><b>Daily loop for each lesson:</b> watch (10 to 15 min), play it at half speed, then record 10 seconds on your phone and listen back. Only tap Done when you can play it cleanly twice in a row.</div>
+</header>
+
+<style>
+nav{max-width:720px;margin:0 auto;padding:14px 18px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button .n{opacity:.7;margin-left:6px;font-size:12px}
+</style>
+<nav id="tabs" role="tablist" aria-label="Weeks"></nav>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:14px 18px 60px}
+.wk h2{margin:8px 0 2px;font-size:20px}
+.wk .blurb{color:var(--mute);margin:0 0 10px;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.card.done{background:var(--okbg)}
+.card.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.head{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:14px;cursor:pointer}
+.num{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.cur .num{border-color:var(--acc);color:var(--acc)}
+.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.ttl{font-weight:600;line-height:1.3}
+.tag{font-size:12px;color:var(--mute);margin-top:2px}
+.body{padding:0 14px 14px 56px;display:none}
+.card.open .body{display:block}
+.focus{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+a.btn,button.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;font-size:14.5px;text-decoration:none;cursor:pointer}
+a.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.btn.go{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+label{display:block;font-size:12.5px;color:var(--mute);margin:8px 0 3px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:9px 10px;font:inherit;font-size:14.5px}
+textarea{min-height:64px;resize:vertical}
+.pinned{font-size:14px;margin:0 0 8px}
+.pinned a{color:var(--acc)}
+.finish{background:var(--okbg);border:1px solid var(--ok);border-radius:14px;padding:16px;text-align:center;margin-top:12px}
+.finish p{margin:0 0 10px}
+.note{font-size:12.5px;color:var(--mute);margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer;padding:0;margin-left:6px}
+@media (max-width:480px){.body{padding-left:14px}}
+</style>
+<main id="main"></main>
+
+<script>
+(function(){
+var WEEKS=[
+{id:"w1",name:"Worship licks & fills",blurb:"Make the part feel full without crowding the song: passing notes, octaves, slides and small fills before the next chord.",lessons:[
+ {t:"Pocket first: root, fifth, octave",f:"Lock with the kick drum before adding anything. Play root, fifth and octave patterns in time.",q:"worship bass guitar lesson how to play bass in church"},
+ {t:"Walk-ups and passing notes",f:"Learn to connect one chord to the next with 1 to 3 passing notes. This is the base of most fills.",q:"worship bass walk up passing notes fills lesson"},
+ {t:"Octave patterns and slides",f:"Octave jumps and slides that add movement without clutter.",q:"worship bass octave licks slides lesson"},
+ {t:"Pentatonic fills",f:"Short fills from the pentatonic shape, landing on the next chord's root.",q:"worship bass pentatonic fills lesson"},
+ {t:"Full song part: How Great Is Our God",f:"See how the fills sit inside a real arrangement. Learn the verse and chorus parts.",q:"How Great Is Our God bass lesson tutorial"},
+ {t:"Jam day: play along with no-bass tracks",f:"Put on a worship backing track with no bass and use this week's licks. Record yourself.",q:"worship backing track no bass"}
+]},
+{id:"w2",name:"Ghanaian praise",blurb:"The 1-4-5 praise patterns, the seben groove, and the feel Ghanaian praise bass is known for.",lessons:[
+ {t:"Ghanaian praise bass 1: the 1-4-1-5 progression",f:"Start with the basic pattern and where it sits against the drums.",q:"ghanaian praise bass 1 using 1 4 1 5 progression"},
+ {t:"African praise: beginner to intermediate, 1-4-5-1",f:"Build the pattern up from simple to busier versions.",q:"african praise beginner to intermediate praise bass lesson 1 4 5 1 progression"},
+ {t:"Step-by-step: play African praise bass right",f:"Slow, clean breakdown of the right-hand rhythm and note placement.",q:"step by step guide on how to play african praise bass line right bass lessons for beginners"},
+ {t:"The seben groove on a 1-4-5 progression",f:"The seben-style groove that gives praise its lift.",q:"how to play seben groove bassline africa praise 1 4 5 progression"},
+ {t:"Hot African praise bassline groove, part 1",f:"A busier, more advanced groove. Slow it down on YouTube (settings, playback speed).",q:"how to play hot african praise bassline groove breakdown bass lessons part 1"},
+ {t:"Listen and copy: Sammy Otoo style",f:"Listen for how he moves around the beat in Ghanaian gospel praise. Pick 4 bars and learn them by ear.",q:"Sammy Otoo bass guitar praise"},
+ {t:"Jam day: praise backing track, no bass",f:"Play along on a 1-4-5 praise track. Try 3 versions of the pattern: plain, busy, and one with a fill.",q:"african praise backing track no bass 1 4 5"}
+]},
+{id:"w3",name:"Reggae",blurb:"Space, a warm tone and the one-drop feel. Reggae is about what you leave out.",lessons:[
+ {t:"Reggae basics: space and the one drop",f:"Learn why reggae bass leaves gaps and how it locks with the drummer.",q:"reggae bass lesson basics one drop"},
+ {t:"Stir It Up (Family Man Barrett)",f:"A classic starter reggae line built on triads.",q:"Stir It Up bass lesson Family Man Barrett"},
+ {t:"Three Little Birds",f:"A simple riff that shows the reggae pocket.",q:"Three Little Birds bass lesson"},
+ {t:"Reggae bass fundamentals",f:"Techniques that make lines sound authentic: thumb or muted plucking, slides and dead notes.",q:"reggae bass fundamentals lesson Greg Hagger"},
+ {t:"No Woman No Cry",f:"A slower, melodic line to practice feel and note length.",q:"No Woman No Cry bass line lesson"},
+ {t:"Jam day: reggae backing track, no bass",f:"Play along. Try dropping the first beat once in a while.",q:"reggae backing track no bass"}
+]},
+{id:"w4",name:"Pop",blurb:"Tight, simple and in the groove. Pop bass is about locking with the kick and choosing the right notes.",lessons:[
+ {t:"Pop bass lines: root, fifth, octave",f:"The building blocks of most pop lines.",q:"pop bass lines root fifth octave lesson"},
+ {t:"Billie Jean",f:"A famous line that is mostly about steady, muted playing.",q:"Billie Jean bass lesson"},
+ {t:"Get Lucky",f:"Groove and ghost-note feel in a modern pop-funk line.",q:"Get Lucky bass tutorial"},
+ {t:"Pop fills and passing tones",f:"Short fills at the end of a phrase.",q:"pop bass fills and passing tones lesson"},
+ {t:"Locking with the kick drum",f:"Match the kick pattern so the band sounds tight.",q:"bass guitar lock with kick drum lesson"},
+ {t:"Jam day: pop backing track, no bass",f:"Play along and keep it simple for a full song. Record it.",q:"pop backing track no bass"}
+]},
+{id:"w5",name:"Funk",blurb:"Rhythm first: 16th notes, ghost notes and syncopation.",lessons:[
+ {t:"Funk groove breakdown (Scott's Bass Lessons)",f:"A technique you can apply to any groove you create.",q:"Awesome Funk Groove Breakdown Scott's Bass Lessons",u:"https://www.youtube.com/watch?v=AvIma2WIgws"},
+ {t:"Ghost notes in funk",f:"The muted notes that make a groove feel alive.",q:"funk bass ghost notes lesson"},
+ {t:"Fire by Ohio Players",f:"A beginner-friendly funk classic.",q:"Fire Ohio Players bass lesson"},
+ {t:"16th-note funk groove",f:"Keep steady 16ths with accents. Use a metronome.",q:"funk bass 16th note groove lesson beginner"},
+ {t:"Slap and pop for beginners",f:"Basic slap technique. Go slow and keep your wrist relaxed.",q:"beginner slap bass lesson BassBuzz"},
+ {t:"Jam day: funk backing track, no bass",f:"Play along with a funk track. Mix grooves and ghost notes.",q:"funk backing track no bass"}
+]}
+];
+var YT="https://www.youtube.com/results?search_query=";
+var S={done:{},notes:{},pins:{},week:0,open:null};
+var db=null,docRef=null,saveTimer=null;
+
+function lid(w,i){return WEEKS[w].id+"-"+i}
+function weekDone(w){var n=0;WEEKS[w].lessons.forEach(function(_,i){if(S.done[lid(w,i)])n++});return n}
+function currentIdx(w){var L=WEEKS[w].lessons;for(var i=0;i<L.length;i++){if(!S.done[lid(w,i)])return i}return -1}
+function activeWeek(){for(var w=0;w<WEEKS.length;w++){if(weekDone(w)<WEEKS[w].lessons.length)return w}return WEEKS.length-1}
+
+function persist(){
+  var data=JSON.stringify({done:S.done,notes:S.notes,pins:S.pins,week:S.week});
+  try{localStorage.setItem("bassStudy",data)}catch(e){}
+  if(!docRef)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{docRef.set({done:S.done,notes:S.notes,pins:S.pins,week:S.week}).catch(function(){})}catch(e){}
+  },600);
+}
+function applyData(d){
+  if(!d)return;
+  S.done=d.done||{};S.notes=d.notes||{};S.pins=d.pins||{};
+  if(typeof d.week==="number"&&WEEKS[d.week])S.week=d.week;
+}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+function render(){
+  var main=document.getElementById("main"),tabs=document.getElementById("tabs");
+  var aw=activeWeek(),w=S.week,W=WEEKS[w];
+  document.getElementById("sub").textContent="This week: "+WEEKS[aw].name+"  ·  "+weekDone(aw)+" of "+WEEKS[aw].lessons.length+" lessons done";
+  tabs.textContent="";
+  WEEKS.forEach(function(x,i){
+    var b=el("button",null,"Week "+(i+1)+": "+x.name);
+    b.setAttribute("role","tab");b.setAttribute("aria-selected",i===w?"true":"false");
+    var n=el("span","n",weekDone(i)+"/"+x.lessons.length);b.appendChild(n);
+    b.onclick=function(){S.week=i;S.open=null;persist();render()};
+    tabs.appendChild(b);
+  });
+  main.textContent="";
+  var wk=el("div","wk");
+  wk.appendChild(el("h2",null,"Week "+(w+1)+": "+W.name));
+  wk.appendChild(el("p","blurb",W.blurb));
+  var bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(100*weekDone(w)/W.lessons.length)+"%";bar.appendChild(fill);wk.appendChild(bar);
+  var cur=currentIdx(w);
+  if(S.open==null)S.open=cur;
+  W.lessons.forEach(function(L,i){
+    var id=lid(w,i),isDone=!!S.done[id];
+    var card=el("div","card"+(isDone?" done":"")+(i===cur?" cur":"")+(S.open===i?" open":""));
+    var head=el("button","head");head.type="button";
+    head.appendChild(el("div","num",isDone?"✓":String(i+1)));
+    var tx=el("div");tx.appendChild(el("div","ttl",L.t));
+    tx.appendChild(el("div","tag",isDone?"Done":(i===cur?"Up next":"")));
+    head.appendChild(tx);
+    head.onclick=function(){S.open=(S.open===i?-1:i);render()};
+    card.appendChild(head);
+    var body=el("div","body");
+    body.appendChild(el("p","focus",L.f));
+    var row=el("div","row");
+    var a=el("a","btn pri","Watch on YouTube ↗");
+    a.href=L.u||(YT+encodeURIComponent(L.q));a.target="_blank";a.rel="noopener noreferrer";
+    row.appendChild(a);
+    body.appendChild(row);
+    if(!L.u)body.appendChild(el("p","tag","This opens YouTube search results for this lesson. Pick the video you like and paste its link below to keep it."));
+    var pin=S.pins[id];
+    if(pin&&/^https:\/\//.test(pin)){
+      var p=el("p","pinned","My video: ");var pa=el("a",null,pin);pa.href=pin;pa.target="_blank";pa.rel="noopener noreferrer";p.appendChild(pa);body.appendChild(p);
+    }
+    var l1=el("label",null,"Paste the video link you chose");
+    var inp=el("input");inp.type="text";inp.placeholder="https://www.youtube.com/watch?v=...";inp.value=pin||"";inp.id="pin-"+id;l1.htmlFor=inp.id;
+    inp.onchange=function(){S.pins[id]=inp.value.trim();persist();render()};
+    body.appendChild(l1);body.appendChild(inp);
+    var l2=el("label",null,"My notes (licks, fingerings, what to fix)");
+    var ta=el("textarea");ta.id="note-"+id;l2.htmlFor=ta.id;ta.value=S.notes[id]||"";
+    ta.oninput=function(){S.notes[id]=ta.value;persist()};
+    body.appendChild(l2);body.appendChild(ta);
+    var r2=el("div","row");r2.style.marginTop="10px";
+    var d=el("button","btn"+(isDone?"":" go"),isDone?"Mark as not done":(i<W.lessons.length-1?"Done ✓ Next lesson":"Done ✓ Finish week"));
+    d.type="button";
+    d.onclick=function(){
+      if(isDone){delete S.done[id];S.open=i}
+      else{S.done[id]=true;var n=currentIdx(w);S.open=n}
+      persist();render();window.scrollTo({top:0,behavior:"smooth"});
+    };
+    r2.appendChild(d);body.appendChild(r2);
+    card.appendChild(body);wk.appendChild(card);
+  });
+  if(cur===-1){
+    var f=el("div","finish");
+    if(w<WEEKS.length-1){
+      f.appendChild(el("p",null,"Week "+(w+1)+" complete. Next up: "+WEEKS[w+1].name+"."));
+      var nb=el("button","btn go","Start Week "+(w+2));nb.type="button";
+      nb.onclick=function(){S.week=w+1;S.open=null;persist();render();window.scrollTo({top:0})};
+      f.appendChild(nb);
+    }else{
+      f.appendChild(el("p",null,"All 5 weeks complete. Time to go back to week 1 and play it faster."));
+    }
+    wk.appendChild(f);
+  }
+  main.appendChild(wk);
+  var n=el("div","note","Videos open on YouTube because this page cannot play them inside it. Progress and notes save automatically.");
+  var rs=el("button","reset","Reset everything");rs.type="button";
+  rs.onclick=function(){
+    if(rs.dataset.sure){S.done={};S.notes={};S.pins={};S.week=0;S.open=null;persist();render()}
+    else{rs.dataset.sure="1";rs.textContent="Tap again to erase all progress"}
+  };
+  n.appendChild(rs);main.appendChild(n);
+}
+
+try{var raw=localStorage.getItem("bassStudy");if(raw)applyData(JSON.parse(raw))}catch(e){}
+S.week=Math.min(S.week,WEEKS.length-1);
+if(!S.week)S.week=activeWeek();
+render();
+
+if(window.claude&&claude.use){
+  claude.use("db").then(function(d){
+    if(!d)return;
+    db=d;docRef=db.doc("state/main");
+    docRef.get().then(function(snap){
+      if(snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){applyData(snap.data());S.open=null;render()}
+      else if(!snap.exists&&(Object.keys(S.done).length||Object.keys(S.notes).length)){persist()}
+    }).catch(function(){});
+  }).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
