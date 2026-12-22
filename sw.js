@@ -1,5 +1,5 @@
 /* Offline support. Written by tools/build.mjs: run "npm run build" after changing any file. */
-const VERSION = 'bass-coach-e8d2ad1b803f';
+const VERSION = 'bass-coach-b1047e9cdd81';
 const FILES = [
   "./",
   "index.html",
